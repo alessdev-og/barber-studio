@@ -38,7 +38,7 @@ const SERVICIOS = [
 
 export default function Servicios() {
   const [pageVisible, setPageVisible] = useState(false)
-  const [selected, setSelected] = useState(null)
+  const [selected,    setSelected]    = useState(null)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -50,7 +50,7 @@ export default function Servicios() {
 
       {/* PAGE HEADER */}
       <section style={{
-        padding: "80px 56px 100px",
+        padding: "80px var(--px) 100px",
         background: `radial-gradient(ellipse at 80% 20%, rgba(196,98,45,0.07) 0%, transparent 60%), var(--cream)`,
         position: "relative", overflow: "hidden",
       }}>
@@ -69,12 +69,12 @@ export default function Servicios() {
           </p>
 
           {[
-            { text: "Servicios", italic: false, delay: "0.1s" },
+            { text: "Servicios",  italic: false, delay: "0.1s"  },
             { text: "& precios.", italic: true,  delay: "0.22s" },
           ].map(line => (
             <div key={line.text} className="hero-line">
               <span className={`hero-line-inner display ${pageVisible ? "visible" : ""}`} style={{
-                fontSize: "clamp(56px,8vw,110px)",
+                fontSize: "clamp(48px,8vw,110px)",
                 fontWeight: line.italic ? "400" : "500",
                 fontStyle: line.italic ? "italic" : "normal",
                 color: line.italic ? "var(--terracota-light)" : "var(--brown)",
@@ -96,8 +96,8 @@ export default function Servicios() {
         </div>
       </section>
 
-      {/* SERVICE LIST */}
-      <section style={{ padding: "80px 56px 120px", maxWidth: "1000px", margin: "0 auto" }}>
+      {/* LISTA DE SERVICIOS */}
+      <section style={{ padding: "80px var(--px) 120px", maxWidth: "1000px", margin: "0 auto" }}>
         <div style={{ borderTop: "1px solid var(--cream-dark)" }}>
           {SERVICIOS.map((s, i) => (
             <Reveal key={s.num} delay={i * 0.07}>
@@ -112,10 +112,12 @@ export default function Servicios() {
                   cursor: "pointer",
                 }}
               >
-                <span style={{ fontSize: "11px", color: "var(--terracota-light)", letterSpacing: "1px" }}>{s.num}</span>
+                <span style={{ fontSize: "11px", color: "var(--terracota-light)", letterSpacing: "1px" }}>
+                  {s.num}
+                </span>
 
                 <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "4px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "4px", flexWrap: "wrap" }}>
                     <h3 className="display" style={{ fontSize: "22px", fontWeight: "400", color: s.destacado ? "var(--cream)" : "var(--brown)" }}>
                       {s.nombre}
                     </h3>
@@ -131,7 +133,7 @@ export default function Servicios() {
                     {s.desc}
                   </p>
 
-                  {/* Expandable "includes" tags */}
+                  {/* Tags expandibles al hacer click */}
                   <div style={{ maxHeight: selected === i ? "200px" : "0", overflow: "hidden", transition: "max-height 0.4s ease" }}>
                     <div style={{ paddingTop: "16px", display: "flex", flexWrap: "wrap", gap: "8px" }}>
                       {s.incluye.map((item, j) => (
@@ -162,7 +164,6 @@ export default function Servicios() {
           ))}
         </div>
 
-        {/* CTA */}
         <Reveal delay={0.2}>
           <div style={{ textAlign: "center", marginTop: "80px" }}>
             <p style={{ fontSize: "13px", color: "var(--warm-gray)", marginBottom: "24px" }}>

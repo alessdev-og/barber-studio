@@ -17,16 +17,12 @@ export default function Footer() {
   return (
     <footer style={{
       backgroundColor: "var(--charcoal)",
-      padding: "64px 56px",
+      padding: "64px var(--px)",
       borderTop: "1px solid rgba(255,255,255,0.05)",
     }}>
-      <div style={{
-        maxWidth: "1100px", margin: "0 auto",
-        display: "grid", gridTemplateColumns: "1fr 1fr 1fr",
-        gap: "48px", alignItems: "start",
-      }}>
+      <div className="footer-grid" style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
-        {/* Brand */}
+        {/* Marca */}
         <div>
           <p className="display" style={{ fontSize: "26px", fontWeight: "400", fontStyle: "italic", color: "var(--cream)", marginBottom: "10px" }}>
             Barber Studio
@@ -36,14 +32,17 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Navigation */}
+        {/* Navegación */}
         <div>
           <p style={{ fontSize: "10px", letterSpacing: "3px", color: "var(--warm-gray)", textTransform: "uppercase", marginBottom: "20px" }}>
             Navegación
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             {NAV_LINKS.map(link => (
-              <Link key={link.path} to={link.path} style={{ fontSize: "14px", color: "var(--brown-light)", textDecoration: "none", transition: "color 0.2s" }}
+              <Link
+                key={link.path}
+                to={link.path}
+                style={{ fontSize: "14px", color: "var(--brown-light)", textDecoration: "none", transition: "color 0.2s" }}
                 onMouseEnter={e => e.target.style.color = "var(--terracota-light)"}
                 onMouseLeave={e => e.target.style.color = "var(--brown-light)"}
               >
@@ -53,7 +52,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Contact */}
+        {/* Contacto */}
         <div>
           <p style={{ fontSize: "10px", letterSpacing: "3px", color: "var(--warm-gray)", textTransform: "uppercase", marginBottom: "20px" }}>
             Contacto
@@ -71,11 +70,12 @@ export default function Footer() {
         maxWidth: "1100px", margin: "48px auto 0",
         paddingTop: "24px", borderTop: "1px solid rgba(255,255,255,0.05)",
         display: "flex", justifyContent: "space-between", alignItems: "center",
+        flexWrap: "wrap", gap: "8px",
       }}>
-        <p style={{ fontSize: "12px", color: "rgba(255,255,255,0.15)" }}>
+        <p style={{ fontSize: "12px", color: "rgba(255,255,255,0.35)" }}>
           © {new Date().getFullYear()} Barber Studio — Lima, Perú
         </p>
-        <p style={{ fontSize: "12px", color: "rgba(255,255,255,0.15)" }}>
+        <p style={{ fontSize: "12px", color: "rgba(255,255,255,0.35)" }}>
           Desarrollado por <span style={{ color: "var(--terracota-light)" }}>alessdev-og</span>
         </p>
       </div>

@@ -1,36 +1,33 @@
 import { useState, useEffect } from "react"
 import Reveal from "../components/Reveal"
 
+// Carga dinámica de imágenes con Vite — evita imports individuales
 const imagenes = import.meta.glob("../assets/img/galeria/*", { eager: true })
 
 const fotos = [
-  { id: 1, src: imagenes["../assets/img/galeria/tradicion_estilo.jpeg"]?.default, label: "Tradición y estilo", categoria: "Ambiente" },
-  { id: 2, src: imagenes["../assets/img/galeria/presicion.jpeg"]?.default, label: "Precisión total", categoria: "Afeitado" },
-  { id: 3, src: imagenes["../assets/img/galeria/detalle.jpeg"]?.default, label: "El detalle importa", categoria: "Acabado" },
-  { id: 4, src: imagenes["../assets/img/galeria/historia.jpeg"]?.default, label: "Desde 1998", categoria: "Historia" },
-  { id: 5, src: imagenes["../assets/img/galeria/manos_expertas.jpeg"]?.default, label: "Manos expertas", categoria: "Corte" },
-  { id: 6, src: new URL("../assets/img/elclasico.jpg", import.meta.url).href, label: "El clásico de siempre", categoria: "Corte" },
-  { id: 7, src: imagenes["../assets/img/galeria/productos.jpg"]?.default, label: "Productos premium", categoria: "Cuidado" },
-  { id: 8, src: imagenes["../assets/img/galeria/estilo_urbano.jpeg"]?.default, label: "Estilo urbano", categoria: "Tendencia" },
+  { id: 1, src: imagenes["../assets/img/galeria/tradicion_estilo.jpeg"]?.default, label: "Tradición y estilo",   categoria: "Ambiente" },
+  { id: 2, src: imagenes["../assets/img/galeria/presicion.jpeg"]?.default,        label: "Precisión total",      categoria: "Afeitado" },
+  { id: 3, src: imagenes["../assets/img/galeria/detalle.jpeg"]?.default,          label: "El detalle importa",   categoria: "Acabado"  },
+  { id: 4, src: imagenes["../assets/img/galeria/historia.jpeg"]?.default,         label: "Desde 1998",           categoria: "Historia" },
+  { id: 5, src: imagenes["../assets/img/galeria/manos_expertas.jpeg"]?.default,   label: "Manos expertas",       categoria: "Corte"    },
+  { id: 6, src: new URL("../assets/img/elclasico.jpg", import.meta.url).href,     label: "El clásico de siempre",categoria: "Corte"    },
+  { id: 7, src: imagenes["../assets/img/galeria/productos.jpg"]?.default,         label: "Productos premium",    categoria: "Cuidado"  },
+  { id: 8, src: imagenes["../assets/img/galeria/estilo_urbano.jpeg"]?.default,    label: "Estilo urbano",        categoria: "Tendencia"},
 ]
 
 const categorias = ["Todos", "Corte", "Afeitado", "Ambiente", "Acabado", "Historia", "Cuidado", "Tendencia"]
 
-const PAGE_HEADER = {
-  padding: "80px 56px 100px",
-  background: `radial-gradient(ellipse at 20% 80%, rgba(196,98,45,0.07) 0%, transparent 60%), var(--cream)`,
-}
-
 export default function Galeria() {
   const [pageVisible, setPageVisible] = useState(false)
-  const [filtro, setFiltro] = useState("Todos")
-  const [lightbox, setLightbox] = useState(null)
+  const [filtro,      setFiltro]      = useState("Todos")
+  const [lightbox,    setLightbox]    = useState(null)
 
   useEffect(() => {
     window.scrollTo(0, 0)
     setTimeout(() => setPageVisible(true), 80)
   }, [])
 
+  // Cierra el lightbox con la tecla Escape
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && setLightbox(null)
     window.addEventListener("keydown", onKey)
@@ -42,7 +39,11 @@ export default function Galeria() {
   return (
     <main style={{ paddingTop: "100px" }}>
 
-      <section style={PAGE_HEADER}>
+      {/* PAGE HEADER */}
+      <section style={{
+        padding: "80px var(--px) 100px",
+        background: `radial-gradient(ellipse at 20% 80%, rgba(196,98,45,0.07) 0%, transparent 60%), var(--cream)`,
+      }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
           <p style={{
             fontSize: "11px", letterSpacing: "4px", color: "var(--warm-gray)",
@@ -53,12 +54,12 @@ export default function Galeria() {
           </p>
 
           {[
-            { text: "Galería", italic: false, delay: "0.1s" },
-            { text: "de trabajo.", italic: true, delay: "0.22s" },
+            { text: "Galería",     italic: false, delay: "0.1s"  },
+            { text: "de trabajo.", italic: true,  delay: "0.22s" },
           ].map(line => (
             <div key={line.text} className="hero-line">
               <span className={`hero-line-inner display ${pageVisible ? "visible" : ""}`} style={{
-                fontSize: "clamp(56px,8vw,110px)",
+                fontSize: "clamp(48px,8vw,110px)",
                 fontWeight: line.italic ? "400" : "500",
                 fontStyle: line.italic ? "italic" : "normal",
                 color: line.italic ? "var(--terracota-light)" : "var(--brown)",
@@ -80,23 +81,20 @@ export default function Galeria() {
         </div>
       </section>
 
-      <section style={{ padding: "48px 56px 0", maxWidth: "1100px", margin: "0 auto" }}>
+      {/* FILTROS */}
+      <section style={{ padding: "48px var(--px) 0", maxWidth: "1100px", margin: "0 auto" }}>
         <Reveal>
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
             {categorias.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setFiltro(cat)}
-                style={{
-                  padding: "9px 20px", borderRadius: "100px",
-                  fontSize: "12px", letterSpacing: "0.05em", textTransform: "uppercase",
-                  border: filtro === cat ? "none" : "1.5px solid var(--cream-dark)",
-                  backgroundColor: filtro === cat ? "var(--terracota)" : "transparent",
-                  color: filtro === cat ? "var(--white)" : "var(--warm-gray)",
-                  cursor: "pointer", transition: "all 0.2s ease",
-                  fontFamily: "Jost, sans-serif",
-                }}
-              >
+              <button key={cat} onClick={() => setFiltro(cat)} style={{
+                padding: "9px 20px", borderRadius: "100px",
+                fontSize: "12px", letterSpacing: "0.05em", textTransform: "uppercase",
+                border: filtro === cat ? "none" : "1.5px solid var(--cream-dark)",
+                backgroundColor: filtro === cat ? "var(--terracota)" : "transparent",
+                color: filtro === cat ? "var(--white)" : "var(--warm-gray)",
+                cursor: "pointer", transition: "all 0.2s ease",
+                fontFamily: "Jost, sans-serif",
+              }}>
                 {cat}
               </button>
             ))}
@@ -104,13 +102,9 @@ export default function Galeria() {
         </Reveal>
       </section>
 
-      <section style={{ padding: "48px 56px 120px", maxWidth: "1100px", margin: "0 auto" }}>
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: "16px",
-          gridAutoRows: "240px",
-        }}>
+      {/* GRID — columnas definidas en global.css y se adaptan via media query */}
+      <section style={{ padding: "48px var(--px) 120px", maxWidth: "1100px", margin: "0 auto" }}>
+        <div className="galeria-grid">
           {fotosFiltradas.map((foto, i) => (
             <Reveal key={foto.id} delay={i * 0.06}>
               <div
@@ -140,6 +134,7 @@ export default function Galeria() {
         </div>
       </section>
 
+      {/* LIGHTBOX */}
       {lightbox && (
         <div
           onClick={() => setLightbox(null)}
@@ -148,6 +143,7 @@ export default function Galeria() {
             backgroundColor: "rgba(28,20,16,0.9)",
             backdropFilter: "blur(12px)",
             display: "flex", alignItems: "center", justifyContent: "center",
+            padding: "20px",
           }}
         >
           <div
