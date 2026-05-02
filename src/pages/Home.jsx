@@ -39,7 +39,7 @@ function AnimatedNumber({ target, suffix = "" }) {
 export default function Home() {
   const [visible,  setVisible]  = useState(false)
   const [mouse,    setMouse]    = useState({ x: 0, y: 0 })
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768)
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 768)
   const heroRef = useRef(null)
 
   useEffect(() => {
